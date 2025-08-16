@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Leo TESTER</title>
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+<h2>Leo TESTER</h2>
+<button id="btn-sim" class="btn btn-sim">Sim</button>
+<button id="btn-nao" class="btn btn-nao">Não</button>
+<h2>OK OK</h2>
+<img src="anime.jpg" alt="anime" class="anime">
+<h2>por ver❤️</h2>
+
+<!-- Tela escondida -->
+
+<div id="Agradecimento" class="Tela" aria-hidden="true">
+    <div class="Tela-content" role="dialog" aria-modal="true">
+      <h1>Obrigado por apertar no botão certo ❤️</h1>
+      <img src="anime.jpg" alt="anime" class="anime">
+      <button id="fechar" class="btn btn-sim">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// espera o DOM carregar completamente
+window.addEventListener("DOMContentLoaded", () => {
+
+    
+    // seleciona os botões
+  const btnSim = document.getElementById("btn-sim");
+  const btnNao = document.getElementById("btn-nao");
+  const overlay = document.getElementById("Agradecimento");
+  const fechar  = document.getElementById("fechar");
+  
+  if (!btnNao) return; // garante que o botão existe
+
+  // função para limitar valores
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  // função que move o botão para posição aleatória
+  function teleporta() {
+    const pad = 10;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    const x = clamp(Math.random() * (w - btnNao.offsetWidth), pad, w - btnNao.offsetWidth - pad);
+    const y = clamp(Math.random() * (h - btnNao.offsetHeight), pad, h - btnNao.offsetHeight - pad);
+
+    btnNao.style.position = "absolute";
+    btnNao.style.left = `${x}px`;
+    btnNao.style.top = `${y}px`;
+  }
+
+  // faz o botão fugir em hover, movimento, foco e toque (mobile)
+  ["mouseenter", "mousemove", "focus", "touchstart"].forEach(ev =>
+    btnNao.addEventListener(ev, teleporta)
+  );
+
+  // posiciona o botão em local aleatório ao carregar a página
+  teleporta();
+
+  // muda texto ao clicar
+  btnNao.addEventListener("click", (e) => {
+    e.preventDefault();
+    btnNao.textContent = "Sim 😍";
+    btnNao.classList.remove("btn-nao");
+    btnNao.classList.add("btn-sim");
+  });
+  btnSim.addEventListener("click", (e) => {
+    e.preventDefault();
+    btnSim.textContent = "Sim 😍";
+    overlay.classList.add("active");
+    overlay.setAttribute("aria-hidden","false");
+  })
+
+  function fecharOverlay() {
+      overlay.classList.remove("active");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    fechar.addEventListener("click", fecharOverlay);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) fecharOverlay(); // clique fora da caixa
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharOverlay();
+    });
+
+  
+});
+</script>
+</body>
+</html>
